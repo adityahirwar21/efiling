@@ -35,7 +35,7 @@ export const blogPosts: BlogPost[] = [
       <p>After the Registrar of Companies (RoC) verifies the documents, they will issue a Certificate of Incorporation. This certificate is proof that the company has been legally registered.</p>
 
       <h2>Conclusion</h2>
-      <p>Registering a company can be a complex process, but with the right guidance, it can be completed smoothly. At 1XFILING, we help thousands of entrepreneurs launch their dream businesses every year.</p>
+      <p>Registering a company can be a complex process, but with the right guidance, it can be completed smoothly. At E-Filing Cart, we help entrepreneurs launch their dream businesses every year.</p>
     `,
     author: 'Amit Sharma',
     date: 'Feb 15, 2026',
@@ -60,7 +60,7 @@ export const blogPosts: BlogPost[] = [
       <h2>Annual Return (GSTR-9)</h2>
       <p>The annual return for a financial year must be filed by December 31st of the following financial year.</p>
 
-      <h2>How 1XFILING Can Help</h2>
+      <h2>How E-Filing Cart Can Help</h2>
       <p>Our automated GST platform ensures that you never miss a deadline. We handle the reconciliations and filings so you can focus on your business.</p>
     `,
     author: 'Priya Patel',

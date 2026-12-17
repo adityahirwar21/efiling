@@ -1,31 +1,42 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { CheckCircle2, Zap, Shield, Globe, Award } from "lucide-react";
 
-export const ServiceBenefits = () => {
+interface Benefit {
+  title: string;
+  description?: string;
+}
 
-  // ✅ Direct Default Benefits
+// General E-Filing Cart advantages, used to fill the grid when a service has few highlights.
+const DEFAULT_BENEFITS: Benefit[] = [
+  { title: "Expert-Led Filing", description: "Handled end to end by qualified CA/CS professionals." },
+  { title: "100% Online", description: "Upload documents and track progress without visiting any office." },
+  { title: "Transparent Pricing", description: "One upfront fee with no hidden charges." },
+  { title: "Fast Turnaround", description: "Applications filed promptly with regular status updates." },
+  { title: "Dedicated Support", description: "A single point of contact from start to finish." },
+];
+
+const MAX_CARDS = 5;
+
+// Column spans (md / lg) per card for the bento layout.
+const SPANS = [
+  "md:col-span-3 lg:col-span-7",
+  "md:col-span-3 lg:col-span-5",
+  "md:col-span-6 lg:col-span-4",
+  "md:col-span-3 lg:col-span-4",
+  "md:col-span-3 lg:col-span-4",
+];
+
+interface ServiceBenefitsProps {
+  highlights?: string[];
+}
+
+export const ServiceBenefits = ({ highlights = [] }: ServiceBenefitsProps) => {
+  const own: Benefit[] = highlights.slice(0, MAX_CARDS).map((title) => ({ title }));
+  const ownTitles = new Set(own.map((b) => b.title.toLowerCase()));
   const benefits = [
-    {
-      title: "Full Control",
-      description: "Complete authority over business decisions."
-    },
-    {
-      title: "Easy Compliance",
-      description: "Minimal government filings required."
-    },
-    {
-      title: "Simple Taxation",
-      description: "Taxed as individual income."
-    },
-    {
-      title: "Fast Setup",
-      description: "Start your business within days."
-    },
-    {
-      title: "Low Maintenance",
-      description: "Minimal legal and audit costs involved."
-    }
-  ];
+    ...own,
+    ...DEFAULT_BENEFITS.filter((b) => !ownTitles.has(b.title.toLowerCase())),
+  ].slice(0, MAX_CARDS);
 
   const icons = [<Zap />, <Shield />, <Globe />, <Award />, <CheckCircle2 />];
 
@@ -71,14 +82,7 @@ export const ServiceBenefits = () => {
               transition={{ delay: idx * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ y: -5 }}
-              className={`
-                group relative bg-white border border-slate-100 p-8 lg:p-10 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)]
-                ${idx === 0 ? 'md:col-span-3 lg:col-span-7' : ''}
-                ${idx === 1 ? 'md:col-span-3 lg:col-span-5' : ''}
-                ${idx === 2 ? 'md:col-span-6 lg:col-span-4' : ''}
-                ${idx === 3 ? 'md:col-span-3 lg:col-span-4' : ''}
-                ${idx === 4 ? 'md:col-span-3 lg:col-span-4' : ''}
-              `}
+              className={`group relative bg-white border border-slate-100 p-8 lg:p-10 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)] ${SPANS[idx]}`}
             >
               <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-brand-blue/5 rounded-full blur-3xl group-hover:bg-brand-blue/10 transition-colors" />
 
@@ -91,9 +95,11 @@ export const ServiceBenefits = () => {
                   {benefit.title}
                 </h4>
 
-                <p className="text-slate-500 leading-relaxed font-medium">
-                  {benefit.description}
-                </p>
+                {benefit.description && (
+                  <p className="text-slate-500 leading-relaxed font-medium">
+                    {benefit.description}
+                  </p>
+                )}
 
                 <div className="mt-auto pt-8 flex items-center gap-2">
                   <div className="h-[2px] w-8 bg-slate-100 group-hover:w-12 group-hover:bg-brand-blue transition-all" />

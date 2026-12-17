@@ -3,8 +3,15 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { blogPosts } from '../data/blogs';
+import { usePageMeta } from '../lib/seo';
 
 export const BlogListPage = () => {
+  usePageMeta({
+    title: 'Blog',
+    path: '/blog',
+    description: 'Guides and updates on company registration, GST, income tax and compliance for Indian businesses.',
+  });
+
   return (
     <div className="bg-gradient-to-b from-slate-50 to-white">
 

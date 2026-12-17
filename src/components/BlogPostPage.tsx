@@ -2,28 +2,30 @@ import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Calendar, Clock, ArrowLeft, Facebook, Twitter, Linkedin } from 'lucide-react';
-import { blogPosts } from '../data/blogs';
+import { blogPosts, type BlogPost } from '../data/blogs';
+import { SITE } from '../config/site';
+import { usePageMeta } from '../lib/seo';
+import { NotFoundPage } from './NotFoundPage';
 
 export const BlogPostPage = () => {
   const { id } = useParams();
   const post = blogPosts.find((p) => p.id === id);
 
-  if (!post) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-        <h1 className="text-4xl font-black text-slate-900">Post Not Found</h1>
-        <p className="mt-4 text-slate-600">
-          The blog post you are looking for does not exist.
-        </p>
-        <Link
-          to="/blog"
-          className="mt-6 font-bold text-brand-blue hover:underline"
-        >
-          Back to Blog
-        </Link>
-      </div>
-    );
-  }
+  if (!post) return <NotFoundPage />;
+
+  return <BlogPostView post={post} />;
+};
+
+const BlogPostView = ({ post }: { post: BlogPost }) => {
+  usePageMeta({ title: post.title, description: post.excerpt, path: `/blog/${post.id}` });
+
+  const shareUrl = encodeURIComponent(`${SITE.url}/blog/${post.id}`);
+  const shareText = encodeURIComponent(post.title);
+  const shareLinks = [
+    { label: 'Share on Facebook', icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}` },
+    { label: 'Share on X', icon: Twitter, href: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}` },
+    { label: 'Share on LinkedIn', icon: Linkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}` },
+  ];
 
   return (
     <div className="bg-white">
@@ -115,17 +117,19 @@ export const BlogPostPage = () => {
                 </span>
 
                 <div className="flex gap-3">
-                  <button className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-brand-blue hover:text-white transition">
-                    <Facebook className="h-5 w-5" />
-                  </button>
-
-                  <button className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-brand-blue hover:text-white transition">
-                    <Twitter className="h-5 w-5" />
-                  </button>
-
-                  <button className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-brand-blue hover:text-white transition">
-                    <Linkedin className="h-5 w-5" />
-                  </button>
+                  {shareLinks.map(({ label, icon: Icon, href }) => (
+                    <a
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      title={label}
+                      className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-brand-blue hover:text-white transition"
+                    >
+                      <Icon className="h-5 w-5" />
+                    </a>
+                  ))}
                 </div>
 
               </div>
@@ -139,30 +143,23 @@ export const BlogPostPage = () => {
 
             <div className="sticky top-32 space-y-12">
 
-              {/* Newsletter */}
+              {/* Newsletter is hidden until Phase 2 (no list to save subscribers to yet).
+                  This box points readers to an enquiry instead. */}
               <div className="rounded-3xl bg-slate-50 p-8">
                 <h3 className="text-xl font-bold text-slate-900">
-                  Subscribe to our Newsletter
+                  Need help with compliance?
                 </h3>
 
                 <p className="mt-3 text-sm text-slate-600">
-                  Get the latest compliance updates and business tips delivered to your inbox.
+                  Talk to our team about registration, GST, tax filing or annual compliance.
                 </p>
 
-                <form className="mt-6 space-y-4">
-                  <input
-                    type="email"
-                    placeholder="Email address"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm focus:border-brand-blue focus:ring-brand-blue"
-                  />
-
-                  <button
-                    type="submit"
-                    className="w-full rounded-xl bg-brand-blue py-3 text-sm font-bold text-white shadow hover:bg-blue-700 transition"
-                  >
-                    Subscribe
-                  </button>
-                </form>
+                <Link
+                  to="/start-business"
+                  className="mt-6 block w-full rounded-xl bg-brand-blue py-3 text-center text-sm font-bold text-white shadow hover:bg-blue-700 transition"
+                >
+                  Get Started
+                </Link>
               </div>
 
               {/* Related */}

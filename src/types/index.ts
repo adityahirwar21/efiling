@@ -2,6 +2,7 @@ export interface Pricing {
   marketRate: number;
   ourPrice: number;
   label: string;
+  savingsPercentage?: string;
 }
 
 export interface Step {
@@ -9,17 +10,22 @@ export interface Step {
   description: string;
 }
 
+export interface FAQ {
+  question: string;
+  answer: string;
+}
+
 export interface Service {
-  faqs: any;
+  faqs: FAQ[];
   id: string;
   name: string;
   category: string;
   description: string;
   heroTitle: string;
   heroSubtitle: string;
-  benefits: string[];
+  highlights: string[];
   documents: string[];
-  process: Step[];
+  process?: Step[];
   pricing: Pricing;
 }
 

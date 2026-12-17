@@ -1,10 +1,11 @@
-import { ShieldCheck, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
-import userImage1 from "../../assets/user-1.jpg";
-import userImage2 from "../../assets/user-2.jpg";
-import userImage3 from "../../assets/user-3.jpg";
+import { ShieldCheck, ArrowRight, Sparkles, CheckCircle2, Clock } from "lucide-react";
+import { motion } from "motion/react";
+import type { Service } from "../../types";
+import { SITE } from "../../config/site";
+import { CALLBACK_FORM_ID, scrollToCallbackForm } from "../../lib/scroll";
+import { CallbackForm } from "./CallbackForm";
 
-export const ServiceHero = ({ service }: any) => {
+export const ServiceHero = ({ service }: { service: Service }) => {
   return (
     <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
 
@@ -29,7 +30,7 @@ export const ServiceHero = ({ service }: any) => {
             {/* Trust Badge */}
             <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-4 py-2 rounded-full text-sm font-bold text-slate-700 mb-6">
               <ShieldCheck size={16} className="text-brand-blue" />
-              Trusted by 10,000+ Businesses
+              Online & Expert-Assisted
             </div>
 
             {/* Title */}
@@ -43,11 +44,15 @@ export const ServiceHero = ({ service }: any) => {
               {service.heroSubtitle}
             </p>
 
-            {/* CTA + Rating */}
+            {/* CTA + Office hours */}
             <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-8">
 
               {/* CTA Button */}
-              <button className="group bg-brand-blue hover:bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-brand-blue/20 hover:shadow-slate-900/20 active:scale-95 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToCallbackForm}
+                className="group bg-brand-blue hover:bg-slate-900 text-white px-10 py-5 rounded-2xl font-bold text-lg transition-all shadow-xl shadow-brand-blue/20 hover:shadow-slate-900/20 active:scale-95 flex items-center gap-3"
+              >
                 Start Registration
                 <ArrowRight
                   size={20}
@@ -55,17 +60,21 @@ export const ServiceHero = ({ service }: any) => {
                 />
               </button>
 
-              {/* Rating Block */}
+              {/* Office hours */}
               <div className="flex items-center gap-4">
-                <div className="flex -space-x-2">
-                  <img src={userImage1} alt="User 1" className="w-8 h-8 rounded-full border-2 border-white object-cover" />
-                  <img src={userImage2} alt="User 2" className="w-8 h-8 rounded-full border-2 border-white object-cover" />
-                  <img src={userImage3} alt="User 3" className="w-8 h-8 rounded-full border-2 border-white object-cover" />
+                <div className="w-10 h-10 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue">
+                  <Clock size={20} />
                 </div>
 
                 <div className="text-sm">
-                  <p className="font-bold text-slate-900">4.9/5 Rating</p>
-                  <p className="text-slate-500">From 5,000+ reviews</p>
+                  <p className="font-bold text-slate-900">Office Hours</p>
+                  {SITE.hours
+                    .filter((h) => h.time !== "Closed")
+                    .map((h) => (
+                      <p key={h.short} className="text-slate-500">
+                        {h.short}: {h.shortTime}
+                      </p>
+                    ))}
                 </div>
               </div>
 
@@ -90,7 +99,10 @@ export const ServiceHero = ({ service }: any) => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="lg:col-span-5"
           >
-            <div className="bg-white border border-slate-200 rounded-[2.5rem] p-8 lg:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] relative overflow-hidden">
+            <div
+              id={CALLBACK_FORM_ID}
+              className="scroll-mt-28 bg-white border border-slate-200 rounded-[2.5rem] p-8 lg:p-12 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] relative overflow-hidden"
+            >
 
               <div className="absolute top-0 right-0 p-6 opacity-10">
                 <Sparkles size={80} />
@@ -101,27 +113,10 @@ export const ServiceHero = ({ service }: any) => {
                   Get Free Consultation
                 </h3>
                 <p className="text-slate-500 mb-8 font-medium">
-                  Response within 15 minutes
+                  We'll call you back during office hours
                 </p>
 
-                <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                  <input
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-brand-blue/5 focus:border-brand-blue transition-all"
-                    placeholder="Full Name"
-                  />
-                  <input
-                    className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-brand-blue/5 focus:border-brand-blue transition-all"
-                    placeholder="Mobile Number"
-                  />
-
-                  <button className="w-full bg-brand-blue text-white rounded-2xl py-5 font-black text-lg shadow-lg shadow-brand-blue/20 hover:bg-slate-900 transition-all active:scale-[0.98]">
-                    Request a Callback
-                  </button>
-
-                  <p className="text-center text-[11px] text-slate-400 font-medium uppercase tracking-widest mt-6">
-                    🔒 Data Encrypted & Secure
-                  </p>
-                </form>
+                <CallbackForm key={service.id} serviceName={service.name} />
               </div>
 
             </div>

@@ -48,7 +48,12 @@ export const Navbar = () => {
             >
 
               {/* Menu Button */}
-              <button className="flex items-center gap-1 py-8 text-sm font-semibold text-slate-700 hover:text-brand-blue transition">
+              <button
+                type="button"
+                onClick={() => setActiveMenu(activeMenu === category.id ? null : category.id)}
+                aria-expanded={activeMenu === category.id}
+                className="flex items-center gap-1 py-8 text-sm font-semibold text-slate-700 hover:text-brand-blue transition"
+              >
 
                 {category.name}
 

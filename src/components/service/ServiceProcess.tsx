@@ -1,10 +1,11 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Settings, FileCheck, ShieldAlert, Rocket, ArrowRight } from "lucide-react";
+import type { Step } from "../../types";
+import { OFFICE_HOURS_SHORT } from "../../config/site";
+import { scrollToCallbackForm } from "../../lib/scroll";
 
-export const ServiceProcess = () => {
-
-  // ✅ Direct Default Process Steps
-  const process = [
+// Generic steps, used when a service doesn't define its own process.
+const DEFAULT_PROCESS: Step[] = [
     { 
       title: "Consultation", 
       description: "Quick call to finalize your requirements." 
@@ -19,9 +20,19 @@ export const ServiceProcess = () => {
     },
     { 
       title: "Final Delivery", 
-      description: "Get your certificates digitally in 3 days." 
+      description: "Receive your registration documents digitally." 
     }
-  ];
+];
+
+interface ServiceProcessProps {
+  process?: Step[];
+}
+
+const NUMBER_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
+
+export const ServiceProcess = ({ process }: ServiceProcessProps) => {
+  const steps = process && process.length > 0 ? process : DEFAULT_PROCESS;
+  const countWord = NUMBER_WORDS[steps.length] ?? String(steps.length);
 
   const stepIcons = [
     <Settings className="w-6 h-6" />,
@@ -55,7 +66,7 @@ export const ServiceProcess = () => {
             Workflow Execution
           </motion.span>
           <h2 className="mt-4 text-5xl lg:text-6xl font-black text-slate-900 tracking-tight">
-            Four simple steps to <br />
+            {countWord} simple steps to <br />
             <span className="text-slate-400 font-medium">
               your business growth.
             </span>
@@ -74,7 +85,7 @@ export const ServiceProcess = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-            {process.map((step, idx) => (
+            {steps.map((step, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 30 }}
@@ -84,13 +95,13 @@ export const ServiceProcess = () => {
                 className="relative group z-10"
               >
                 <div className="absolute -top-12 -left-4 text-8xl font-black text-slate-50 group-hover:text-brand-blue/5 transition-colors duration-500 select-none">
-                  0{idx + 1}
+                  {String(idx + 1).padStart(2, "0")}
                 </div>
 
                 <div className="relative bg-white border border-slate-100 p-8 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.02)] group-hover:shadow-[0_30px_60px_rgba(0,0,0,0.06)] group-hover:border-brand-blue/20 transition-all duration-500">
                   
                   <div className="w-16 h-16 rounded-2xl bg-slate-900 group-hover:bg-brand-blue text-white flex items-center justify-center mb-8 transform group-hover:rotate-[10deg] transition-all duration-500 shadow-xl shadow-slate-900/20">
-                    {stepIcons[idx]}
+                    {stepIcons[idx % stepIcons.length]}
                   </div>
 
                   <h4 className="text-2xl font-black text-slate-900 mb-4 group-hover:text-brand-blue transition-colors">
@@ -108,7 +119,7 @@ export const ServiceProcess = () => {
                   </div>
                 </div>
 
-                {idx !== process.length - 1 && (
+                {idx !== steps.length - 1 && (
                   <div className="hidden lg:flex absolute -right-6 top-1/2 -translate-y-1/2 text-slate-200 group-hover:text-brand-blue group-hover:translate-x-2 transition-all duration-500 z-20">
                     <ArrowRight size={32} strokeWidth={3} />
                   </div>
@@ -125,17 +136,21 @@ export const ServiceProcess = () => {
         >
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
-              <span className="animate-pulse w-3 h-3 bg-emerald-500 rounded-full" />
+              <span className="w-3 h-3 bg-emerald-500 rounded-full" />
             </div>
             <div>
-              <p className="font-bold text-slate-900">Live Support Available</p>
+              <p className="font-bold text-slate-900">Talk to an Expert</p>
               <p className="text-sm text-slate-500 font-medium">
-                Average completion time: 12-14 business days
+                Office hours: {OFFICE_HOURS_SHORT}
               </p>
             </div>
           </div>
 
-          <button className="w-full md:w-auto bg-brand-blue text-white px-8 py-4 rounded-xl font-bold hover:shadow-lg hover:shadow-brand-blue/30 transition-all">
+          <button
+            type="button"
+            onClick={scrollToCallbackForm}
+            className="w-full md:w-auto bg-brand-blue text-white px-8 py-4 rounded-xl font-bold hover:shadow-lg hover:shadow-brand-blue/30 transition-all"
+          >
             Get Started Now
           </button>
         </motion.div>

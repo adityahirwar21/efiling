@@ -1,5 +1,9 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Link } from "react-router-dom";
+import { categories } from "../data/services";
+import { SITE } from "../config/site";
+import { usePageMeta } from "../lib/seo";
+import { motion, AnimatePresence } from "motion/react";
 import {
   Cpu,
   Zap,
@@ -17,11 +21,15 @@ import {
   ArrowRight
 } from "lucide-react";
 
+// Facts derived from the site's own data, so they stay accurate automatically
+const allServices = categories.flatMap((c) => c.services);
+const lowestPrice = Math.min(...allServices.map((s) => s.pricing.ourPrice));
+
 const stats = [
-  { label: "AI Filing Precision", value: "99.9%" },
-  { label: "Expert Professionals", value: "50+" },
-  { label: "Faster Processing", value: "10x" },
-  { label: "Secure Data Points", value: "2M+" }
+  { label: "Services Offered", value: String(allServices.length) },
+  { label: "Service Categories", value: String(categories.length) },
+  { label: `Offices: ${SITE.offices.map((o) => o.city).join(" & ")}`, value: String(SITE.offices.length) },
+  { label: "Services Starting From", value: `₹${lowestPrice.toLocaleString("en-IN")}` }
 ];
 
 const coreValues = [
@@ -47,6 +55,12 @@ const coreValues = [
 
 export const AboutPage = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  usePageMeta({
+    title: "About Us",
+    path: "/about",
+    description:
+      "About E-Filing Cart: online company registration, GST, trademark, income tax and compliance services, with offices in Jabalpur and Indore.",
+  });
 
   return (
     <div className="bg-[#F8FAFC] text-slate-900">
@@ -81,12 +95,18 @@ export const AboutPage = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-2xl font-black text-lg transition-all shadow-xl shadow-blue-200 flex items-center gap-2">
-              Explore Platform <ArrowRight size={20} />
-            </button>
-            <button className="bg-white border border-slate-200 text-slate-700 px-10 py-5 rounded-2xl font-black text-lg hover:bg-slate-50 transition-all">
-              Meet Our Experts
-            </button>
+            <Link
+              to="/start-business"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-2xl font-black text-lg transition-all shadow-xl shadow-blue-200 flex items-center gap-2"
+            >
+              Start Your Business <ArrowRight size={20} />
+            </Link>
+            <Link
+              to="/contact"
+              className="bg-white border border-slate-200 text-slate-700 px-10 py-5 rounded-2xl font-black text-lg hover:bg-slate-50 transition-all"
+            >
+              Talk to Our Experts
+            </Link>
           </div>
         </div>
       </section>
@@ -150,7 +170,7 @@ export const AboutPage = () => {
                 <div>
                   <h5 className="font-bold text-slate-900">Real-Time Insights</h5>
                   <p className="text-sm text-slate-500">
-                    Monitor compliance health 24/7 with smart dashboards.
+                    Monitor compliance health with smart dashboards.
                   </p>
                 </div>
               </div>
