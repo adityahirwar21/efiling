@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Plus, Minus, HelpCircle, MessageCircle, PhoneCall } from "lucide-react";
 import { useState } from "react";
 

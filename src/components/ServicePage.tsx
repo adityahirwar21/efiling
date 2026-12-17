@@ -37,7 +37,7 @@ export const ServicePage = () => {
   return (
     <div className="pb-20">
       <ServiceHero service={service} />
-      <ServiceBenefits benefits={service.benefits} />
+      <ServiceBenefits highlights={service.highlights} />
       <ServiceDocuments documents={service.documents} />
       <ServiceProcess process={service.process} />
       <ServicePricing pricing={service.pricing} />

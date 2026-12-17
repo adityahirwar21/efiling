@@ -1,5 +1,5 @@
 import { ShieldCheck, ArrowRight, Sparkles, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import userImage1 from "../../assets/user-1.jpg";
 import userImage2 from "../../assets/user-2.jpg";
 import userImage3 from "../../assets/user-3.jpg";

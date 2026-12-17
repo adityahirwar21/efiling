@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { 
   Briefcase, Users, Heart, Zap, ArrowRight, 
   GraduationCap, Coffee, Globe, Sparkles, 
@@ -104,7 +104,7 @@ export const CareersPage = () => {
                 className="group p-10 rounded-[3rem] bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:border-brand-blue/20 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.08)]"
               >
                 <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-brand-blue mb-8 shadow-sm group-hover:bg-brand-blue group-hover:text-white transition-all duration-500">
-                  {React.cloneElement(perk.icon as React.ReactElement, { size: 32 })}
+                  {React.cloneElement(perk.icon as React.ReactElement<{ size?: number }>, { size: 32 })}
                 </div>
                 <h4 className="text-2xl font-black text-slate-900 mb-4">{perk.title}</h4>
                 <p className="text-slate-500 leading-relaxed font-medium">{perk.desc}</p>
