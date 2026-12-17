@@ -1,7 +1,17 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { usePageMeta } from '../lib/seo';
 
-const LegalLayout = ({ title, children }: { title: string, children: React.ReactNode }) => (
+interface LegalLayoutProps {
+  title: string;
+  path: string;
+  description: string;
+  children: React.ReactNode;
+}
+
+const LegalLayout = ({ title, path, description, children }: LegalLayoutProps) => {
+  usePageMeta({ title, path, description });
+  return (
   <div className="bg-white">
     <section className="bg-slate-50 py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
@@ -23,15 +33,16 @@ const LegalLayout = ({ title, children }: { title: string, children: React.React
       </div>
     </section>
   </div>
-);
+  );
+};
 
 export const PrivacyPolicy = () => (
-  <LegalLayout title="Privacy Policy">
+  <LegalLayout title="Privacy Policy" path="/privacy" description="How E-Filing Cart collects, uses and protects your personal information.">
     <div className="space-y-8 text-slate-600 leading-relaxed">
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">1. Introduction</h2>
         <p>
-          At 1XFILING, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you use our website and services.
+          At E-Filing Cart, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you use our website and services.
         </p>
       </section>
 
@@ -67,7 +78,7 @@ export const PrivacyPolicy = () => (
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">5. Contact Us</h2>
         <p>
-          If you have any questions about this Privacy Policy, please contact us at privacy@1xfiling.com.
+          If you have any questions about this Privacy Policy, please contact us at info@efilingcart.com.
         </p>
       </section>
     </div>
@@ -75,19 +86,19 @@ export const PrivacyPolicy = () => (
 );
 
 export const TermsOfService = () => (
-  <LegalLayout title="Terms of Service">
+  <LegalLayout title="Terms of Service" path="/terms" description="The terms that apply when you use the E-Filing Cart website and services.">
     <div className="space-y-8 text-slate-600 leading-relaxed">
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">1. Acceptance of Terms</h2>
         <p>
-          By accessing or using 1XFILING, you agree to be bound by these Terms of Service and all applicable laws and regulations.
+          By accessing or using E-Filing Cart, you agree to be bound by these Terms of Service and all applicable laws and regulations.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">2. Description of Service</h2>
         <p>
-          1XFILING provides a technology platform that facilitates legal, tax, and compliance services. We act as an intermediary between you and various government departments.
+          E-Filing Cart provides a technology platform that facilitates legal, tax, and compliance services. We act as an intermediary between you and various government departments.
         </p>
       </section>
 
@@ -105,7 +116,7 @@ export const TermsOfService = () => (
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">4. Limitation of Liability</h2>
         <p>
-          1XFILING shall not be liable for any indirect, incidental, special, or consequential damages resulting from the use or inability to use our services.
+          E-Filing Cart shall not be liable for any indirect, incidental, special, or consequential damages resulting from the use or inability to use our services.
         </p>
       </section>
 
@@ -120,7 +131,7 @@ export const TermsOfService = () => (
 );
 
 export const RefundPolicy = () => (
-  <LegalLayout title="Refund Policy">
+  <LegalLayout title="Refund Policy" path="/refund" description="When and how E-Filing Cart refunds payments, and how to request a refund.">
     <div className="space-y-8 text-slate-600 leading-relaxed">
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">1. Refund Eligibility</h2>
@@ -148,14 +159,14 @@ export const RefundPolicy = () => (
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">3. Refund Process</h2>
         <p>
-          To request a refund, please email support@1xfiling.com with your order details. Approved refunds will be processed within 7-10 working days to the original payment method.
+          To request a refund, please email info@efilingcart.com with your order details. Approved refunds will be processed within 7-10 working days to the original payment method.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-bold text-slate-900 mb-4">4. Cancellation Policy</h2>
         <p>
-          You can cancel your service request at any time. However, the refund amount will depend on the stage of the service and any costs already incurred by 1XFILING.
+          You can cancel your service request at any time. However, the refund amount will depend on the stage of the service and any costs already incurred by E-Filing Cart.
         </p>
       </section>
     </div>

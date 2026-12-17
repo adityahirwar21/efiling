@@ -37,7 +37,7 @@ export const TrustBar = () => {
         {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold text-slate-900">
-            Why 1,000+ Businesses Trust E-Filing Cart
+            Why Businesses Choose E-Filing Cart
           </h2>
           <p className="mt-3 text-slate-600">
             Professional, reliable and built for Indian startups & growing businesses

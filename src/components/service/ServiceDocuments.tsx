@@ -21,7 +21,7 @@ export const ServiceDocuments = ({ documents }: any) => {
                 <span className="text-slate-400">to get started.</span>
               </h3>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed">
-                We've simplified the paperwork. Upload these digital copies to our secure dashboard and our experts will handle the verification within 24 hours.
+                We've simplified the paperwork. Keep these documents ready, and our team will call you to explain how to send them.
               </p>
               
               <div className="mt-10 p-6 bg-brand-blue/5 border border-brand-blue/10 rounded-3xl">

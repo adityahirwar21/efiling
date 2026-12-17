@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { 
   Briefcase, Users, Heart, Zap, ArrowRight, 
   GraduationCap, Coffee, Globe, Sparkles, 
   MapPin, Clock, Search, Send, ShieldCheck 
 } from 'lucide-react';
+import { mailLink, SITE } from '../config/site';
+import { usePageMeta } from '../lib/seo';
 
 const positions = [
   { id: '1', title: 'Senior GST Expert', department: 'Compliance', location: 'Remote', type: 'Full-time', salary: '₹12L - ₹18L' },
@@ -22,7 +24,27 @@ const perks = [
   { icon: <ShieldCheck />, title: 'ESOPs', desc: 'Wealth creation through employee stock options.' },
 ];
 
+const roleFilters = ['All', 'Engineering', 'Sales', 'Remote'] as const;
+type RoleFilter = (typeof roleFilters)[number];
+
+const matchesFilter = (job: (typeof positions)[number], filter: RoleFilter) => {
+  if (filter === 'All') return true;
+  if (filter === 'Remote') return job.location === 'Remote';
+  return job.department === filter;
+};
+
+const scrollToId = (id: string) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
 export const CareersPage = () => {
+  const [filter, setFilter] = useState<RoleFilter>('All');
+  usePageMeta({
+    title: 'Careers',
+    path: '/careers',
+    description: 'Open positions at E-Filing Cart in compliance, engineering, sales and operations. Apply by email.',
+  });
+  const visiblePositions = positions.filter((job) => matchesFilter(job, filter));
+
   return (
     <div className="bg-white selection:bg-brand-blue selection:text-white">
       
@@ -62,7 +84,7 @@ export const CareersPage = () => {
             transition={{ delay: 0.2 }}
             className="mt-10 mx-auto max-w-2xl text-xl text-slate-400 font-medium leading-relaxed"
           >
-            We are building the operating system for compliance. Join 100+ misfits, experts, and engineers on a mission to empower 1M founders.
+            We are building the operating system for compliance. Join our team of experts and engineers on a mission to make compliance simple for Indian founders.
           </motion.p>
 
           <motion.div 
@@ -71,10 +93,18 @@ export const CareersPage = () => {
             transition={{ delay: 0.3 }}
             className="mt-12 flex flex-wrap justify-center gap-6"
           >
-            <button className="bg-brand-blue hover:bg-white hover:text-brand-blue text-white px-10 py-5 rounded-2xl font-black transition-all shadow-2xl shadow-brand-blue/20">
+            <button
+              type="button"
+              onClick={() => scrollToId('open-roles')}
+              className="bg-brand-blue hover:bg-white hover:text-brand-blue text-white px-10 py-5 rounded-2xl font-black transition-all shadow-2xl shadow-brand-blue/20"
+            >
               View Openings ↓
             </button>
-            <button className="bg-white/5 border border-white/10 text-white px-10 py-5 rounded-2xl font-black hover:bg-white/10 transition-all">
+            <button
+              type="button"
+              onClick={() => scrollToId('culture')}
+              className="bg-white/5 border border-white/10 text-white px-10 py-5 rounded-2xl font-black hover:bg-white/10 transition-all"
+            >
               Our Culture
             </button>
           </motion.div>
@@ -86,7 +116,7 @@ export const CareersPage = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8">
             <div className="max-w-2xl">
-              <h2 className="text-sm font-black text-brand-blue uppercase tracking-widest mb-4">The 1X Experience</h2>
+              <h2 className="text-sm font-black text-brand-blue uppercase tracking-widest mb-4">The E-Filing Cart Experience</h2>
               <h3 className="text-5xl font-black text-slate-900 tracking-tight leading-none">
                 Built for <span className="text-slate-400">High-Performers.</span>
               </h3>
@@ -115,7 +145,7 @@ export const CareersPage = () => {
       </section>
 
       {/* ================= OPEN POSITIONS (MODERN LIST) ================= */}
-      <section className="py-24 lg:py-32 bg-slate-950 text-white rounded-[4rem] mx-4 lg:mx-10 mb-20 relative overflow-hidden">
+      <section id="open-roles" className="scroll-mt-24 py-24 lg:py-32 bg-slate-950 text-white rounded-[4rem] mx-4 lg:mx-10 mb-20 relative overflow-hidden">
         <div className="absolute top-0 right-0 p-20 opacity-10">
           <Search size={300} strokeWidth={1} />
         </div>
@@ -127,8 +157,16 @@ export const CareersPage = () => {
               <p className="mt-6 text-slate-400 text-xl max-w-md">Find your place in the most impactful legal-tech team in Asia.</p>
             </div>
             <div className="flex flex-wrap gap-4">
-              {['All', 'Engineering', 'Sales', 'Remote'].map((cat) => (
-                <button key={cat} className="px-8 py-3 rounded-full border border-white/10 hover:bg-white/10 transition-all font-bold text-sm">
+              {roleFilters.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setFilter(cat)}
+                  aria-pressed={filter === cat}
+                  className={`px-8 py-3 rounded-full border transition-all font-bold text-sm ${
+                    filter === cat ? 'bg-white text-slate-900 border-white' : 'border-white/10 hover:bg-white/10'
+                  }`}
+                >
                   {cat}
                 </button>
               ))}
@@ -136,7 +174,7 @@ export const CareersPage = () => {
           </div>
 
           <div className="space-y-6">
-            {positions.map((job) => (
+            {visiblePositions.map((job) => (
               <motion.div
                 key={job.id}
                 initial={{ opacity: 0 }}
@@ -158,10 +196,13 @@ export const CareersPage = () => {
                     </div>
                   </div>
                   
-                  <button className="bg-brand-blue text-white px-10 py-5 rounded-2xl font-black flex items-center gap-3 hover:bg-slate-900 transition-all group-hover:shadow-2xl">
+                  <a
+                    href={mailLink(`Job application: ${job.title}`)}
+                    className="bg-brand-blue text-white px-10 py-5 rounded-2xl font-black flex items-center gap-3 hover:bg-slate-900 transition-all group-hover:shadow-2xl"
+                  >
                     Apply Now
                     <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
-                  </button>
+                  </a>
                 </div>
               </motion.div>
             ))}
@@ -170,16 +211,19 @@ export const CareersPage = () => {
           <div className="mt-20 p-12 bg-white/5 border border-white/10 rounded-[3rem] text-center">
             <h4 className="text-3xl font-black mb-4">No exact match?</h4>
             <p className="text-slate-400 mb-10 max-w-xl mx-auto">We are always looking for smart humans. Send your portfolio and tell us how you can add value.</p>
-            <button className="bg-white text-slate-900 px-12 py-5 rounded-2xl font-black flex items-center gap-3 mx-auto hover:bg-brand-blue hover:text-white transition-all">
+            <a
+              href={mailLink('Job application: open application')}
+              className="bg-white text-slate-900 px-12 py-5 rounded-2xl font-black flex items-center gap-3 mx-auto w-fit hover:bg-brand-blue hover:text-white transition-all"
+            >
               <Send size={20} />
-              careers@1xfiling.com
-            </button>
+              {SITE.email}
+            </a>
           </div>
         </div>
       </section>
 
       {/* ================= VALUES SECTION (EDITORIAL) ================= */}
-      <section className="py-24 lg:py-40 bg-white">
+      <section id="culture" className="scroll-mt-24 py-24 lg:py-40 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid lg:grid-cols-2 gap-20 items-center">
             <div className="relative">
@@ -188,10 +232,6 @@ export const CareersPage = () => {
                 alt="Our Culture" 
                 className="rounded-[3rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700"
               />
-              <div className="absolute -bottom-10 -right-10 bg-brand-blue p-10 rounded-[3rem] shadow-2xl text-white hidden lg:block">
-                <p className="text-5xl font-black">94%</p>
-                <p className="text-sm font-bold opacity-80 uppercase tracking-widest mt-2">Employee <br /> Retention Rate</p>
-              </div>
             </div>
 
             <div className="space-y-12">

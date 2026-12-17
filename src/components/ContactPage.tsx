@@ -4,11 +4,19 @@ import {
   Mail,
   Phone,
   MapPin,
-  Clock,
-  ArrowRight
+  Clock
 } from "lucide-react";
+import { OFFICE_HOURS_SHORT, SITE, mailLink, telLink } from "../config/site";
+import { usePageMeta } from "../lib/seo";
+import { ContactForm } from "./ContactForm";
 
 export const ContactPage = () => {
+  usePageMeta({
+    title: "Contact Us",
+    path: "/contact",
+    description: `Contact E-Filing Cart for company registration, GST, trademark and tax services. Call ${SITE.phoneDisplay} or email ${SITE.email}. Offices in Jabalpur and Indore.`,
+  });
+
   return (
     <div className="bg-gradient-to-b from-slate-50 to-white">
 
@@ -51,90 +59,7 @@ export const ContactPage = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <form
-                action="https://api.web3forms.com/submit"
-                method="POST"
-                className="bg-white rounded-3xl shadow-xl border border-slate-200 p-10 lg:p-12"
-              >
-                {/* Web3Forms Configuration */}
-                <input
-                  type="hidden"
-                  name="access_key"
-                  value="d2477a59-483e-4eab-bc85-694906cecff1"
-                />
-                <input
-                  type="hidden"
-                  name="subject"
-                  value="New Inquiry - EfilingCart Website"
-                />
-                <input
-                  type="hidden"
-                  name="from_name"
-                  value="EfilingCart Website"
-                />
-
-                <h2 className="text-3xl font-bold text-slate-900">
-                  Get in Touch
-                </h2>
-                <p className="mt-3 text-slate-500 text-sm">
-                  Our team typically responds within 2–12 hours.
-                </p>
-
-                <div className="mt-10 space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <input
-                      type="text"
-                      name="first_name"
-                      placeholder="First Name"
-                      required
-                      className="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:border-brand-blue transition"
-                    />
-                    <input
-                      type="text"
-                      name="last_name"
-                      placeholder="Last Name"
-                      required
-                      className="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:border-brand-blue transition"
-                    />
-                  </div>
-
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="Email Address"
-                    required
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:border-brand-blue transition"
-                  />
-
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="Phone Number"
-                    required
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:border-brand-blue transition"
-                  />
-
-                  <textarea
-                    name="message"
-                    rows={5}
-                    placeholder="Tell us about your requirement..."
-                    required
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:border-brand-blue transition"
-                  />
-
-                  <button
-                    type="submit"
-                    className="w-full flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-8 py-4 text-lg font-semibold text-white shadow-lg hover:shadow-2xl hover:scale-[1.02] transition"
-                  >
-                    Submit Request
-                    <ArrowRight size={18} />
-                  </button>
-
-                  <p className="text-xs text-slate-400 text-center">
-                    🔒 Your data is encrypted and 100% confidential.
-                  </p>
-                </div>
-              </form>
+              <ContactForm />
             </motion.div>
 
             {/* INFO SIDE */}
@@ -158,9 +83,11 @@ export const ContactPage = () => {
                     <h4 className="font-semibold text-slate-900">
                       Call Support
                     </h4>
-                    <p className="text-slate-700">+91 98267 65899</p>
+                    <a href={telLink} className="text-slate-700 hover:text-brand-blue transition">
+                      {SITE.phoneDisplay}
+                    </a>
                     <p className="text-sm text-slate-500">
-                      Mon–Sat, 9 AM – 7 PM
+                      {OFFICE_HOURS_SHORT}
                     </p>
                   </div>
                 </div>
@@ -174,9 +101,9 @@ export const ContactPage = () => {
                     <h4 className="font-semibold text-slate-900">
                       Email Us
                     </h4>
-                    <p className="text-slate-700">
-                      info@efilingcart.com
-                    </p>
+                    <a href={mailLink()} className="text-slate-700 hover:text-brand-blue transition">
+                      {SITE.email}
+                    </a>
                     <p className="text-sm text-slate-500">
                       Fast response guaranteed
                     </p>

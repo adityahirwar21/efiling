@@ -1,5 +1,7 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import { Check, Tag, ShieldCheck, Zap, Info } from "lucide-react";
+import { scrollToCallbackForm } from "../../lib/scroll";
 
 interface PricingProps {
   pricing: {
@@ -117,15 +119,22 @@ export const ServicePricing = ({ pricing }: PricingProps) => {
 
               {/* CTA */}
               <div className="mt-12 space-y-6">
-                <button className="w-full bg-slate-900 hover:bg-brand-blue text-white py-5 rounded-2xl font-black text-xl transition-all shadow-xl shadow-slate-900/10 active:scale-95">
+                <button
+                  type="button"
+                  onClick={scrollToCallbackForm}
+                  className="w-full bg-slate-900 hover:bg-brand-blue text-white py-5 rounded-2xl font-black text-xl transition-all shadow-xl shadow-slate-900/10 active:scale-95"
+                >
                   Get Started Now
                 </button>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="flex items-center gap-2 text-[11px] font-black text-slate-400 uppercase tracking-widest">
+                  <Link
+                    to="/refund"
+                    className="flex items-center gap-2 text-[11px] font-black text-slate-400 uppercase tracking-widest hover:text-brand-blue transition-colors"
+                  >
                     <Info size={14} />
-                    100% Refund Policy
-                  </div>
+                    Refund Policy
+                  </Link>
                   <div className="flex items-center gap-2 text-[11px] font-black text-slate-400 uppercase tracking-widest">
                     <ShieldCheck size={14} />
                     Secure Payment

@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
 import { Settings, FileCheck, ShieldAlert, Rocket, ArrowRight } from "lucide-react";
 import type { Step } from "../../types";
+import { OFFICE_HOURS_SHORT } from "../../config/site";
+import { scrollToCallbackForm } from "../../lib/scroll";
 
 // Generic steps, used when a service doesn't define its own process.
 const DEFAULT_PROCESS: Step[] = [
@@ -18,7 +20,7 @@ const DEFAULT_PROCESS: Step[] = [
     },
     { 
       title: "Final Delivery", 
-      description: "Get your certificates digitally in 3 days." 
+      description: "Receive your registration documents digitally." 
     }
 ];
 
@@ -134,17 +136,21 @@ export const ServiceProcess = ({ process }: ServiceProcessProps) => {
         >
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm">
-              <span className="animate-pulse w-3 h-3 bg-emerald-500 rounded-full" />
+              <span className="w-3 h-3 bg-emerald-500 rounded-full" />
             </div>
             <div>
-              <p className="font-bold text-slate-900">Live Support Available</p>
+              <p className="font-bold text-slate-900">Talk to an Expert</p>
               <p className="text-sm text-slate-500 font-medium">
-                Average completion time: 12-14 business days
+                Office hours: {OFFICE_HOURS_SHORT}
               </p>
             </div>
           </div>
 
-          <button className="w-full md:w-auto bg-brand-blue text-white px-8 py-4 rounded-xl font-bold hover:shadow-lg hover:shadow-brand-blue/30 transition-all">
+          <button
+            type="button"
+            onClick={scrollToCallbackForm}
+            className="w-full md:w-auto bg-brand-blue text-white px-8 py-4 rounded-xl font-bold hover:shadow-lg hover:shadow-brand-blue/30 transition-all"
+          >
             Get Started Now
           </button>
         </motion.div>

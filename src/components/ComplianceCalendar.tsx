@@ -163,23 +163,6 @@ export const ComplianceCalendar = () => {
           {/* RIGHT PANEL */}
           <div className="space-y-6">
 
-            {/* status */}
-            <div className="border border-slate-200 rounded-2xl p-6">
-
-              <div className="text-sm text-slate-500">
-                Compliance score
-              </div>
-
-              <div className="text-3xl font-black text-slate-900 mt-1">
-                98%
-              </div>
-
-              <div className="text-sm text-slate-500 mt-2">
-                Businesses using 1XFILING stay compliant
-              </div>
-
-            </div>
-
 
             {/* features */}
             <div className="border border-slate-200 rounded-2xl p-6">

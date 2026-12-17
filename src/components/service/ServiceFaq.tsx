@@ -1,8 +1,11 @@
 import { motion, AnimatePresence } from "motion/react";
 import { Plus, Minus, HelpCircle, MessageCircle, PhoneCall } from "lucide-react";
 import { useState } from "react";
+import type { FAQ } from "../../types";
+import { OFFICE_HOURS_SHORT, whatsappLink } from "../../config/site";
+import { scrollToCallbackForm } from "../../lib/scroll";
 
-export const ServiceFAQ = ({ faqs }: any) => {
+export const ServiceFAQ = ({ faqs, serviceName }: { faqs: FAQ[]; serviceName: string }) => {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
@@ -31,7 +34,7 @@ export const ServiceFAQ = ({ faqs }: any) => {
               </h2>
               
               <p className="mt-8 text-lg text-slate-600 leading-relaxed max-w-sm">
-                Can't find what you're looking for? Our dedicated support team is available 24/7 to assist you with your registration.
+                Can't find what you're looking for? Our team is available {OFFICE_HOURS_SHORT} to help you with your registration.
               </p>
 
               {/* Support Contact Card */}
@@ -40,15 +43,24 @@ export const ServiceFAQ = ({ faqs }: any) => {
                 <p className="text-slate-400 text-sm mb-8">We’re here to help you navigate the process.</p>
                 
                 <div className="space-y-4">
-                  <button className="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 p-4 rounded-2xl transition-all group">
+                  <a
+                    href={whatsappLink(`Hi E-Filing Cart, I have a question about ${serviceName}.`)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full flex items-center justify-between bg-white/10 hover:bg-white/20 p-4 rounded-2xl transition-all group"
+                  >
                     <div className="flex items-center gap-3 text-sm font-bold">
                       <MessageCircle size={18} className="text-brand-blue" />
-                      Chat with Experts
+                      Chat on WhatsApp
                     </div>
                     <Plus size={16} className="opacity-40 group-hover:rotate-90 transition-transform" />
-                  </button>
+                  </a>
                   
-                  <button className="w-full flex items-center justify-between bg-brand-blue p-4 rounded-2xl transition-all hover:scale-[1.02] shadow-lg shadow-brand-blue/20">
+                  <button
+                    type="button"
+                    onClick={scrollToCallbackForm}
+                    className="w-full flex items-center justify-between bg-brand-blue p-4 rounded-2xl transition-all hover:scale-[1.02] shadow-lg shadow-brand-blue/20"
+                  >
                     <div className="flex items-center gap-3 text-sm font-bold">
                       <PhoneCall size={18} />
                       Request a Call
@@ -63,7 +75,7 @@ export const ServiceFAQ = ({ faqs }: any) => {
           {/* Right Side: Detailed Accordions */}
           <div className="lg:col-span-7">
             <div className="space-y-4">
-              {faqs.map((faq: any, idx: number) => {
+              {faqs.map((faq, idx) => {
                 const isOpen = activeIndex === idx;
                 
                 return (
@@ -105,15 +117,7 @@ export const ServiceFAQ = ({ faqs }: any) => {
                             <p className="text-slate-600 leading-relaxed font-medium">
                               {faq.answer || "Our streamlined process ensures that we handle all documentation and liaison with government authorities, so you don't have to worry about a thing. Most applications are processed within the standard timeframe specified in our pricing guide."}
                             </p>
-                            
-                            {/* Detailed "Helpful" prompt to fill space */}
-                            <div className="mt-6 flex items-center gap-4">
-                              <span className="text-xs font-black uppercase tracking-widest text-slate-400">Was this helpful?</span>
-                              <div className="flex gap-2">
-                                <button className="text-xs font-bold px-3 py-1 rounded-lg border border-slate-200 hover:bg-white transition-colors">Yes</button>
-                                <button className="text-xs font-bold px-3 py-1 rounded-lg border border-slate-200 hover:bg-white transition-colors">No</button>
-                              </div>
-                            </div>
+
                           </div>
                         </motion.div>
                       )}
@@ -123,17 +127,6 @@ export const ServiceFAQ = ({ faqs }: any) => {
               })}
             </div>
 
-            {/* Bottom Footer for FAQ */}
-            <div className="mt-12 flex items-center justify-center gap-4 py-8 border-t border-slate-50">
-              <div className="flex -space-x-2">
-                {[1, 2, 3].map((i) => (
-                  <div key={i} className="w-8 h-8 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[10px] font-bold">A</div>
-                ))}
-              </div>
-              <p className="text-sm text-slate-400 font-medium">
-                Last updated: <span className="text-slate-900">February 2026</span> • Used by 500+ users today
-              </p>
-            </div>
           </div>
 
         </div>

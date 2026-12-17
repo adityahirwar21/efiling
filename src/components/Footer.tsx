@@ -10,6 +10,7 @@ import {
   Twitter
 } from "lucide-react";
 import Logo from "../assets/logo.svg";
+import { SITE, mailLink, telLink } from "../config/site";
 
 const footerLinks = [
   {
@@ -26,8 +27,8 @@ const footerLinks = [
     links: [
       { name: "About Us", to: "/about" },
       { name: "Contact", to: "/contact" },
-      { name: "Careers", to: "#" },
-      { name: "Blog", to: "#" }
+      { name: "Careers", to: "/careers" },
+      { name: "Blog", to: "/blog" }
     ]
   },
   {
@@ -41,10 +42,10 @@ const footerLinks = [
 ];
 
 const socialLinks = [
-  { icon: Facebook, href: "https://www.facebook.com/efilingcart" },
-  { icon: Instagram, href: "https://www.instagram.com/efilingcart" },
-  { icon: Linkedin, href: "https://www.linkedin.com/company/efilingcart" },
-  { icon: Twitter, href: "https://twitter.com/efilingcart" }
+  { icon: Facebook, label: "Facebook", href: "https://www.facebook.com/efilingcart" },
+  { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/efilingcart" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/company/efilingcart" },
+  { icon: Twitter, label: "X (Twitter)", href: "https://twitter.com/efilingcart" }
 ];
 
 export const Footer = () => {
@@ -73,17 +74,17 @@ export const Footer = () => {
             </p>
 
             <div className="mt-6 space-y-3 text-sm text-slate-400">
-              <div className="flex items-center gap-3">
+              <a href={mailLink()} className="flex items-center gap-3 hover:text-white transition">
                 <Mail size={16} className="text-brand-blue" />
-                info@efilingcart.com
-              </div>
-              <div className="flex items-center gap-3">
+                {SITE.email}
+              </a>
+              <a href={telLink} className="flex items-center gap-3 hover:text-white transition">
                 <Phone size={16} className="text-brand-blue" />
-                +91 98267 65899
-              </div>
+                {SITE.phoneDisplay}
+              </a>
               <div className="flex items-center gap-3">
                 <MapPin size={16} className="text-brand-blue" />
-                India
+                {SITE.offices.map((o) => o.city).join(" & ")}, Madhya Pradesh
               </div>
             </div>
           </div>
@@ -111,8 +112,9 @@ export const Footer = () => {
 
         </div>
 
-        {/* ================= SOCIAL + NEWSLETTER ================= */}
-        <div className="mt-20 border-t border-white/10 pt-12 grid md:grid-cols-2 gap-10 items-center">
+        {/* ================= SOCIAL ================= */}
+        {/* Newsletter signup is hidden until Phase 2, when subscribers can be stored. */}
+        <div className="mt-20 border-t border-white/10 pt-12">
 
           {/* Social Left */}
           <div>
@@ -127,6 +129,9 @@ export const Footer = () => {
                   <a
                     key={i}
                     href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
                     className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:bg-brand-blue hover:text-white transition"
                   >
                     <Icon size={18} />
@@ -134,31 +139,6 @@ export const Footer = () => {
                 );
               })}
             </div>
-          </div>
-
-          {/* Newsletter Right */}
-          <div>
-            <h4 className="text-sm font-semibold mb-4 uppercase tracking-wide">
-              Subscribe to Newsletter
-            </h4>
-
-            <form className="flex gap-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="w-full rounded-xl bg-slate-900 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-blue transition"
-              />
-              <button
-                type="submit"
-                className="rounded-xl bg-brand-blue px-6 py-3 text-sm font-semibold hover:scale-105 transition"
-              >
-                Subscribe
-              </button>
-            </form>
-
-            <p className="text-xs text-slate-500 mt-3">
-              Monthly compliance, GST & tax updates. No spam.
-            </p>
           </div>
 
         </div>

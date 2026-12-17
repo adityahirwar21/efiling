@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { Zap, Shield } from "lucide-react";
+import { Zap, Shield, MapPin, Clock, Phone } from "lucide-react";
 import { motion } from "motion/react";
+import { SITE, telLink } from "../config/site";
 
 /* ================= DATA ================= */
 
@@ -19,44 +19,9 @@ const features = [
   }
 ];
 
-const stats = [
-  { label: "Businesses Registered", value: 1000, suffix: "+" },
-  { label: "Customer Satisfaction", value: 95, suffix: "%" },
-  { label: "On-time Filing", value: 98, suffix: "%" }
-];
-
-/* ================= HOOK ================= */
-
-const useCounter = (end: number, duration = 1500) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const increment = end / (duration / 16);
-
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= end) {
-        clearInterval(timer);
-        setCount(end);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-
-    return () => clearInterval(timer);
-  }, [end, duration]);
-
-  return count;
-};
-
 /* ================= COMPONENT ================= */
 
 const WhyEFilingCartSection = () => {
-  const businesses = useCounter(stats[0].value);
-  const satisfaction = useCounter(stats[1].value);
-  const onTime = useCounter(stats[2].value);
-
   return (
     <section className="relative bg-slate-950 py-28 text-white overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.15),transparent_45%)]" />
@@ -121,52 +86,54 @@ const WhyEFilingCartSection = () => {
             transition={{ duration: 0.6 }}
             className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-10 backdrop-blur-xl shadow-2xl"
           >
-            <div className="text-5xl md:text-6xl font-black text-brand-blue">
-              {businesses.toLocaleString()}+
-            </div>
-
-            <p className="mt-3 text-xl font-bold">
-              {stats[0].label}
+            <p className="text-sm font-semibold tracking-widest text-brand-blue uppercase">
+              Talk to Us
             </p>
-
+            <p className="mt-3 text-3xl font-black">
+              Real experts, real offices.
+            </p>
             <p className="mt-2 text-sm text-slate-400">
-              Trusted by startups, professionals, and growing companies across India.
+              Visit us, call us, or send an enquiry. Our team helps businesses across India.
             </p>
 
-            {/* Progress */}
-            <div className="mt-10">
-              <div className="flex justify-between text-sm font-semibold mb-2">
-                <span>Customer Satisfaction</span>
-                <span className="text-brand-blue">{satisfaction}%</span>
-              </div>
+            {/* Offices */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {SITE.offices.map((office) => (
+                <div key={office.city} className="rounded-xl bg-white/5 p-4">
+                  <div className="flex items-center gap-2 font-bold">
+                    <MapPin size={16} className="text-brand-blue" />
+                    {office.city}
+                  </div>
+                  <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+                    {office.address.join(" ")}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-              <div className="h-2 w-full rounded-full bg-white/10 overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${satisfaction}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1 }}
-                  className="h-full rounded-full bg-brand-blue"
-                />
+            {/* Office hours */}
+            <div className="mt-6 rounded-xl bg-white/5 p-4">
+              <div className="flex items-center gap-2 font-bold mb-3">
+                <Clock size={16} className="text-brand-blue" />
+                Office Hours
+              </div>
+              <div className="space-y-1 text-sm">
+                {SITE.hours.map((h) => (
+                  <div key={h.days} className="flex justify-between gap-4">
+                    <span className="text-slate-400">{h.days}</span>
+                    <span className={h.time === "Closed" ? "text-slate-500" : "font-semibold"}>{h.time}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Extra Stats */}
-            <div className="mt-10 grid grid-cols-2 gap-6 text-center">
-              <div className="rounded-xl bg-white/5 p-4">
-                <div className="text-2xl font-bold text-brand-blue">
-                  24×7
-                </div>
-                <div className="text-xs text-slate-400 mt-1">Support</div>
-              </div>
-
-              <div className="rounded-xl bg-white/5 p-4">
-                <div className="text-2xl font-bold text-brand-blue">
-                  {onTime}%
-                </div>
-                <div className="text-xs text-slate-400 mt-1">On-time Filing</div>
-              </div>
-            </div>
+            <a
+              href={telLink}
+              className="mt-6 flex items-center justify-center gap-2 rounded-xl bg-brand-blue py-3 font-bold hover:bg-white hover:text-slate-900 transition"
+            >
+              <Phone size={18} />
+              {SITE.phoneDisplay}
+            </a>
 
           </motion.div>
 
