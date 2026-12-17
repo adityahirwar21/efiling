@@ -1,7 +1,7 @@
 # Owner to-do list
 
-> **Live karne se pehle Web3Forms key info@efilingcart.com wali se badalni hai.**
-> The key is in one place only: `web3formsKey` in `src/config/site.ts`. Every form (service callback, `/start-business`, contact) sends through it. Right now it is still the old key (`d2477a59-…`), and nobody has confirmed which inbox that key delivers to.
+> **Done:** the Web3Forms key is now the one created for info@efilingcart.com. It lives in one place only: `web3formsKey` in `src/config/site.ts`. Every form (service callback, `/start-business`, contact) sends through it.
+> **Still to do:** send one real test enquiry from each form and confirm it arrives at info@efilingcart.com (see section 1).
 
 Things only the owner can confirm. Nothing here has been guessed. Items marked **Hidden** are removed from the live site until you give a true, provable value. Items marked **Still shown** are on the site now and need your check.
 
@@ -12,8 +12,8 @@ When you confirm an item, tell the developer the true value (and where the proof
 ## 1. Before going live (must do)
 
 - [ ] **Legal pages: read all three before the site goes live:** `/privacy`, `/terms`, `/refund`. Only the brand name (1XFILING → E-Filing Cart) and the email (→ info@efilingcart.com) were changed. The rest of the text was copied from somewhere else and has not been reviewed. A lawyer should review the privacy policy (see the DPDP Act note in the plan).
-- [ ] **Replace the Web3Forms key** in `src/config/site.ts` with the key created for info@efilingcart.com (see the note at the top).
-- [ ] **Send a test enquiry from all three forms** (a service page, `/start-business`, `/contact`) after the new key is in, and check each reaches info@efilingcart.com with the right subject, name, mobile and service.
+- [x] **Replace the Web3Forms key** in `src/config/site.ts` with the key created for info@efilingcart.com.
+- [ ] **Send a test enquiry from all three forms** (a service page, `/start-business`, `/contact`) and check each reaches info@efilingcart.com with the right subject, name, mobile and service.
 - [ ] Make sure someone checks info@efilingcart.com during office hours.
 
 ## 2. Numbers and claims (Hidden)

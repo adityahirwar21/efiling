@@ -2,6 +2,12 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { buildLeadPayload, isValidEmail, normalizeIndianMobile, submitLead } from "./leads";
 import { SITE } from "../config/site";
 
+describe("Web3Forms key", () => {
+  it("is the key created for info@efilingcart.com", () => {
+    expect(SITE.web3formsKey).toBe("d0bbc518-158f-486f-b92b-2a53f85f4ca9");
+  });
+});
+
 describe("normalizeIndianMobile", () => {
   it.each([
     ["9826765899", "9826765899"],

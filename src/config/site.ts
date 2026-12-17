@@ -21,8 +21,8 @@ export const SITE = {
   // Web3Forms access key. Web3Forms documents this key as public and safe in
   // browser code (https://docs.web3forms.com/getting-started/faq), so it is not a secret.
   // This is the ONLY place the key lives; every form sends through src/lib/leads.ts.
-  // TODO before going live: replace with the key created for info@efilingcart.com (see OWNER_TODO.md).
-  web3formsKey: "d2477a59-483e-4eab-bc85-694906cecff1",
+  // Key created for info@efilingcart.com: all enquiries are delivered there.
+  web3formsKey: "d0bbc518-158f-486f-b92b-2a53f85f4ca9",
 } as const;
 
 /** "Mon–Fri 9 AM–7 PM · Sat 10 AM–4 PM" */
