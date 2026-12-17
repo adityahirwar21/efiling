@@ -1,7 +1,7 @@
 # Owner to-do list
 
 > **Done:** the Web3Forms key is now the one created for info@efilingcart.com. It lives in one place only: `web3formsKey` in `src/config/site.ts`. Every form (service callback, `/start-business`, contact) sends through it.
-> **Still to do:** send one real test enquiry from each form and confirm it arrives at info@efilingcart.com (see section 1).
+> Test enquiries from all three forms reach info@efilingcart.com (confirmed by the owner).
 
 Things only the owner can confirm. Nothing here has been guessed. Items marked **Hidden** are removed from the live site until you give a true, provable value. Items marked **Still shown** are on the site now and need your check.
 
@@ -11,9 +11,10 @@ When you confirm an item, tell the developer the true value (and where the proof
 
 ## 1. Before going live (must do)
 
-- [ ] **Legal pages: read all three before the site goes live:** `/privacy`, `/terms`, `/refund`. Only the brand name (1XFILING → E-Filing Cart) and the email (→ info@efilingcart.com) were changed. The rest of the text was copied from somewhere else and has not been reviewed. A lawyer should review the privacy policy (see the DPDP Act note in the plan).
+- [x] **Legal pages read by the owner** before go-live: `/privacy`, `/terms`, `/refund`. Only the brand name and email were changed by the developer. A lawyer should still review the privacy policy (see the DPDP Act note in the plan).
+- [ ] **Terms of Service says disputes go to "the courts in Bangalore"**, but your offices are in Jabalpur and Indore. Ask your lawyer which city should be named. The developer has not changed legal text.
+- [x] **Test enquiries from all three forms reach info@efilingcart.com** (confirmed by the owner).
 - [x] **Replace the Web3Forms key** in `src/config/site.ts` with the key created for info@efilingcart.com.
-- [ ] **Send a test enquiry from all three forms** (a service page, `/start-business`, `/contact`) and check each reaches info@efilingcart.com with the right subject, name, mobile and service.
 - [ ] Make sure someone checks info@efilingcart.com during office hours.
 
 ## 2. Numbers and claims (Hidden)
@@ -68,12 +69,12 @@ The code for both sections is kept, so they can be switched back on quickly once
 - [ ] Founder quote and name "Hitesh Ahuja, Founder & CEO". Is this correct?
 - [ ] "AI-Powered Compliance Platform", "Custom AI Models", "bank-level encryption", "real-time dashboards". Are these true today?
 
-**Careers page**
-- [ ] Are the 4 open jobs real (Senior GST Expert, Full Stack Developer, BDM – Enterprise, Customer Success)? Are the salaries correct?
-- [ ] Perks: zero-deductible insurance, bi-annual appraisals, ₹50k learning budget, 1 month "work from mountains", ESOPs. Are they real?
-- [ ] The FAQ says "we have hubs in Bangalore and Mumbai", but your offices are in Jabalpur and Indore. Which is correct?
-- [ ] "the most impactful legal-tech team in Asia" is a claim that cannot be proved. Keep or remove?
-- [ ] "Apply Now" now opens an email to info@efilingcart.com. Is that the right inbox for job applications?
+**Careers page**: now says "We have no open positions right now. Send your CV to info@efilingcart.com." The following are **Hidden** until confirmed:
+- The 4 job listings with salaries: Senior GST Expert (₹12L–₹18L), Full Stack Developer (₹15L–₹25L), BDM – Enterprise (₹10L + incentives), Customer Success (₹6L–₹9L).
+- All 6 perks: zero-deductible insurance, bi-annual appraisals, ₹50k learning budget, flexible hybrid work, 1 month "work from mountains", ESOPs.
+- The careers FAQ: "3-stage interview process", "hubs in Bangalore and Mumbai", and the tech stack answer.
+- "the most impactful legal-tech team in Asia".
+- [ ] When you have a real opening, send the title, location, type and (optionally) salary, and it can be added back.
 
 **Other**
 - [ ] Social media links in the footer: facebook.com/efilingcart, instagram.com/efilingcart, linkedin.com/company/efilingcart, twitter.com/efilingcart. Do these accounts exist and belong to you?
